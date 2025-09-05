@@ -1,5 +1,7 @@
 I thought walking the PEB to find `Kernel32.dll` and then lookup the functions manually might save some output bytes, but it didn't - even when I had possible UB code.
-It can probably be optimised more, but as it stands it's 784 bytes on x64 and 688 bytes on x86. The non PEB version is currently at 655 and 576, respectively.
+It can probably be optimised more, but as it stands it's 784 bytes on x64 and 688 bytes on x86.
+Once adding the linker flag `/MERGE:.rdata=.text`, we save 40 bytes (744 and 688, respectively).
+The non PEB version is currently at 655 and 576, and I'm not convinced we can reduce it by another 100 bytes.
 
 This might change if we were looking up more functions (or using LoadLibrary to get more imports), but for our two functions from Kernel32, it seems like a useless endeavour.
 
